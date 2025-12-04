@@ -1,0 +1,14 @@
+<main class="edit-post-page">
+  <div class="edit-post-card">
+    <h3>Edit Your Post</h3>
+    <form method="POST" action="/users/editpost/{{post.post_id}}">
+      <label>Title</label>
+      <input type="text" name="title" value="{{post.title}}" required />
+
+      <label>Description</label>
+      <textarea name="description" required>{{post.description}}</textarea>
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+</main>

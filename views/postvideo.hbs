@@ -1,0 +1,24 @@
+<main>
+
+  <form method="POST" action="/users/postvideo" enctype="multipart/form-data">
+    <label>Title</label>
+    <input type="text" name="title" required />
+
+    <label>Description</label>
+    <input type="text" name="description" required />
+
+    <label>Upload</label>
+    <input type="file" name="video" accept="video/*" required />
+
+    <div class="checkbox-wrapper">
+      <input type="checkbox" name="terms" id="terms" required />
+      <label for="terms">
+        Confirm that you accept
+        <a href="#">Use Policy</a>
+      </label>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+</main>

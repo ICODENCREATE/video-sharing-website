@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script defer src="../js/registration.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Registration</title>
+</head>
+
+<body>
+    <header>
+        <h1>Registration Page</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="login.html">Login</a>
+            </li>
+            <li>
+                <a href="registration.html">Register</a>
+            </li>
+            <li>
+                <a href="postvideo.html">Post</a>
+            </li>
+            <li>
+                <a href="viewpost.html">View Post</a>
+            </li>
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <header>
+            <h2>Registration Form</h2>
+        </header>
+
+        <form id="reg-form">
+
+            <div>
+
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" required placeholder="Username">
+
+                <label for="email address">Email Address</label>
+                <input type="email" name="email address" id="email address" required placeholder="Email Address">
+
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required placeholder="Password">
+
+                <label for="confirm password">Confirm Password</label>
+                <input type="password" name="confirm password" id="confirm password" required
+                    placeholder="Confirm Password">
+
+            </div>
+
+            <label>Accept that you are 13+ years of age</label>
+            <input type="checkbox" required>
+
+            <a href="https://notarealwebsite.com">
+                <label>Confirm that you accept TOS and Privacy rules</label>
+            </a>
+            <input type="checkbox" required>
+
+            <button id="submitBtn" type="submit">Submit</button>
+
+        </form>
+
+    </main>
+
+    <footer>
+        Sarvesh Himmatramka &copy; 2025
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<main>
+
+  {{#if messages.error}}
+    <div class="alert alert-danger">
+      {{#each messages.error}}
+        <p>{{this}}</p>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{#if messages.success}}
+    <div class="alert alert-success">
+      {{#each messages.success}}
+        <p>{{this}}</p>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  <header>
+    <h2>Registration Form</h2>
+  </header>
+
+  <form
+    id="reg-form"
+    class="input-form"
+    action="/users/registration"
+    method="POST"
+    enctype="application/x-www-form-urlencoded"
+  >
+
+    <div>
+
+      <!-- Username -->
+      <label for="username">Username</label>
+      <input
+        type="text"
+        name="username"
+        id="username"
+        required
+        placeholder="Username"
+      />
+
+      <!-- ✅ Username Rules (moved here + hidden initially) -->
+      <div id="username-rules" class="card" style="display: none;">
+        <p id="rule-username-length">❌ Username must be at least 3 characters.</p>
+        <p id="rule-username-start">❌ Must begin with a letter (A–Z or a–z).</p>
+        <p id="rule-username-alphanumeric">❌ Must contain only letters and
+          digits (no symbols or spaces).</p>
+      </div>
+
+      <!-- Email -->
+      <label for="email address">Email Address</label>
+      <input
+        type="email"
+        name="email"
+        id="email address"
+        required
+        placeholder="Email Address"
+      />
+
+      <!-- Password -->
+      <label for="password">Password</label>
+      <input
+        type="password"
+        name="password"
+        id="password"
+        required
+        placeholder="Password"
+      />
+
+      <!-- ✅ Password Rules (moved up + hidden initially) -->
+      <div id="password-rules" class="card" style="display: none;">
+        <p id="rule-length">❌ Passwords must have at least 8 characters.</p>
+        <p id="rule-number">❌ Passwords must have at least 1 number.</p>
+        <p id="rule-uppercase">❌ Passwords must have at least 1 uppercase
+          letter.</p>
+        <p id="rule-special">❌ Passwords must have at least 1 special character
+          (! * - + / $ % & @ ^ ~ [ ]).</p>
+      </div>
+
+      <!-- Confirm Password -->
+      <label for="confirm password">Confirm Password</label>
+      <input
+        type="password"
+        name="cpassword"
+        id="confirm password"
+        required
+        placeholder="Confirm Password"
+      />
+
+    </div>
+
+    <!-- Checkboxes and submit -->
+    <label>Accept that you are 13+ years of age</label>
+    <input type="checkbox" required />
+
+    <a href="https://notarealwebsite.com">
+      <label>Confirm that you accept TOS and Privacy rules</label>
+    </a>
+    <input type="checkbox" required />
+
+    <button id="submitBtn" type="submit">Submit</button>
+
+  </form>
+
+</main>

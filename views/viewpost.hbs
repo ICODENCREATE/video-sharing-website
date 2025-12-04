@@ -1,0 +1,59 @@
+<main class="video-feed">
+  <div class="video-card">
+    <!-- Title, author, date -->
+    <h3 class="video-title">Title: {{post.title}}</h3>
+    <p class="video-meta">
+      by <strong>{{post.username}}</strong> • Posted on {{post.formatted_date}}
+    </p>
+
+    <!-- Description -->
+    <p class="video-description"><strong>Description:</strong> {{post.description}}</p>
+
+    <!-- Video player -->
+    <video controls class="video-player">
+      <source src="/public/videos/{{post.video_path}}" type="video/mp4" />
+    </video>
+
+    <!-- Like button -->
+    <div class="interaction-box">
+      <form method="POST" action="/users/like">
+        <input type="hidden" name="post_id" value="{{post.post_id}}" />
+        {{#if user}}
+          {{#if userLiked}}
+            <button disabled>❤️ Liked</button>
+          {{else}}
+            <button type="submit">🤍 Like</button>
+          {{/if}}
+        {{else}}
+          <p class="like-prompt"><em>Login to like this post</em></p>
+        {{/if}}
+        <span>{{likes}} like{{#unless (eq likes 1)}}s{{/unless}}</span>
+      </form>
+    </div>
+
+    <!-- Comment form -->
+    <div class="comment-box">
+      {{#if user}}
+        <form action="/users/comment" method="POST">
+          <input type="hidden" name="post_id" value="{{post.post_id}}" />
+          <textarea name="content" required placeholder="Leave a comment..."></textarea>
+          <br />
+          <button type="submit">Post Comment</button>
+        </form>
+      {{else}}
+        <p class="comment-prompt"><em>Login to comment on this post</em></p>
+      {{/if}}
+    </div>
+
+    <!-- Comments list -->
+    <hr />
+    <div class="comment-list">
+      {{#each comments}}
+        <div class="comment">
+          <p><strong>{{this.username}}</strong>: {{this.content}}</p>
+          <small>{{this.created_at}}</small>
+        </div>
+      {{/each}}
+    </div>
+  </div>
+</main>

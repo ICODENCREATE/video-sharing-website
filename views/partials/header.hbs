@@ -1,0 +1,33 @@
+<header>
+  <h1>{{title}}</h1>
+
+  {{#if user}}
+  <div style="position: absolute; top: 10px; right: 20px; color: #f9f9f9;">
+    <span>Hi, {{user.username}}</span>
+  </div>
+{{/if}}
+
+</header>
+
+<nav>
+  <ul>
+    {{#if user}}
+      <li><a href="/users/profile">Profile</a></li>
+    {{/if}}
+
+    <li><a href="/">Home</a></li>
+
+    {{#if user}}
+      <li><a href="/users/logout">Logout</a></li>
+    {{else}}
+      <li><a href="/login">Login</a></li>
+    {{/if}}
+
+    <li><a href="/registration">Register</a></li>
+    <li><a href="/postvideo">Post</a></li>
+    <li><a href="/viewpost">View Post</a></li>
+  </ul>
+</nav>
+
+
+

@@ -1,0 +1,28 @@
+<div class="search-bar">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="Search videos by title..."
+    class="search-input"
+  />
+</div>
+
+<main class="video-feed">
+  {{#each posts}}
+    <div class="video-card" data-title="{{this.title}}">
+      <a href="/viewpost?post_id={{this.post_id}}">
+        <video
+          class="video-thumbnail"
+          muted
+          playsinline
+          preload="metadata"
+          onloadeddata="this.pause(); this.currentTime=0.1;"
+        >
+          <source src="/public/videos/{{this.video_path}}" type="video/mp4" />
+        </video>
+        <h3 class="video-title">{{this.title}}</h3>
+        <p class="video-author">by {{this.username}}</p>
+      </a>
+    </div>
+  {{/each}}
+</main>
